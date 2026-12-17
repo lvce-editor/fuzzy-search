@@ -3,10 +3,7 @@ import * as Character from '../Character/Character.ts'
 import * as IsLowerCase from '../IsLowerCase/IsLowerCase.ts'
 import * as IsUpperCase from '../IsUpperCase/IsUpperCase.ts'
 
-export const isGap = (
-  columnCharBefore: string,
-  columnChar: string,
-): boolean => {
+export const isGap = (columnCharBefore: string, columnChar: string): boolean => {
   switch (columnCharBefore) {
     case Character.Dash:
     case Character.Dot:
@@ -19,8 +16,5 @@ export const isGap = (
     default:
       break
   }
-  return (
-    IsLowerCase.isLowerCase(columnCharBefore) &&
-    IsUpperCase.isUpperCase(columnChar)
-  )
+  return IsLowerCase.isLowerCase(columnCharBefore) && IsUpperCase.isUpperCase(columnChar)
 }

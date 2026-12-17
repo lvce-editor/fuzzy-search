@@ -17,7 +17,5 @@ test('traceHighlights - skips over diagonal section before stop', () => {
   arrows[2][2] = Arrow.Diagonal
   arrows[1][1] = Arrow.Diagonal
   arrows[1][0] = 0
-  expect(TraceHighlights.traceHighlights(table, arrows, 2, 2)).toEqual([
-    99, 0, 2,
-  ])
+  expect(TraceHighlights.traceHighlights(table, arrows, 2, 2)).toEqual([99, 0, 2])
 })

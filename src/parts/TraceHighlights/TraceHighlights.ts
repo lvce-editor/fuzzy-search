@@ -7,10 +7,7 @@ export const traceHighlights = (
   patternLength: number,
   wordLength: number,
 ): readonly number[] => {
-  const skipLeft = (
-    rowStart: number,
-    columnStart: number,
-  ): readonly [number, number] => {
+  const skipLeft = (rowStart: number, columnStart: number): readonly [number, number] => {
     let row = rowStart
     let column = columnStart
     while (row >= 1 && column >= 1 && arrows[row][column] === Arrow.Diagonal) {

@@ -29,14 +29,7 @@ const fillRow = (
     const columnCharLow = wordLower[column - 1]
     const columnCharBefore = word[column - 2] || ''
     const isDiagonalMatch = arrows[row - 1][column - 1] === Arrow.Diagonal
-    const score = GetCompletionItemScore.getScore(
-      rowCharLow,
-      rowChar,
-      columnCharBefore,
-      columnCharLow,
-      columnChar,
-      isDiagonalMatch,
-    )
+    const score = GetCompletionItemScore.getScore(rowCharLow, rowChar, columnCharBefore, columnCharLow, columnChar, isDiagonalMatch)
     strongMatch ||= score > 5
     let diagonalScore = score + table[row - 1][column - 1]
     if (isDiagonalMatch && score !== -1) {
@@ -62,16 +55,7 @@ const fillTable = (
 ): boolean => {
   let strongMatch = false
   for (let row = 1; row < patternLength + 1; row++) {
-    const isMatch = fillRow(
-      row,
-      pattern,
-      patternLower,
-      word,
-      wordLower,
-      table,
-      arrows,
-      wordLength,
-    )
+    const isMatch = fillRow(row, pattern, patternLower, word, wordLower, table, arrows, wordLength)
     if (row === 1) {
       strongMatch ||= isMatch
     }
@@ -79,44 +63,18 @@ const fillTable = (
   return strongMatch
 }
 
-export const fuzzySearch = (
-  pattern: string,
-  word: string,
-): readonly number[] => {
+export const fuzzySearch = (pattern: string, word: string): readonly number[] => {
   const patternLength = Math.min(pattern.length, gridSize - 1)
   const wordLength = Math.min(word.length, gridSize - 1)
   const patternLower = pattern.toLowerCase()
   const wordLower = word.toLowerCase()
-  if (
-    !IsPatternInWord.isPatternInWord(
-      patternLower,
-      0,
-      patternLength,
-      wordLower,
-      0,
-      wordLength,
-    )
-  ) {
+  if (!IsPatternInWord.isPatternInWord(patternLower, 0, patternLength, wordLower, 0, wordLength)) {
     return EmptyMatches.EmptyMatches
   }
-  const strongMatch = fillTable(
-    pattern,
-    patternLower,
-    word,
-    wordLower,
-    table,
-    arrows,
-    patternLength,
-    wordLength,
-  )
+  const strongMatch = fillTable(pattern, patternLower, word, wordLower, table, arrows, patternLength, wordLength)
   if (!strongMatch) {
     return EmptyMatches.EmptyMatches
   }
-  const highlights = TraceHighlights.traceHighlights(
-    table,
-    arrows,
-    patternLength,
-    wordLength,
-  )
+  const highlights = TraceHighlights.traceHighlights(table, arrows, patternLength, wordLength)
   return highlights
 }
