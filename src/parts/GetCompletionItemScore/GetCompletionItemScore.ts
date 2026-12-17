@@ -14,10 +14,7 @@ export const getScore = (
   }
   const isMatch = rowChar === columnChar
   if (isMatch) {
-    if (isDiagonalMatch) {
-      return 8
-    }
-    if (IsGap.isGap(columnCharBefore, columnChar)) {
+    if (isDiagonalMatch || IsGap.isGap(columnCharBefore, columnChar)) {
       return 8
     }
     return 5
