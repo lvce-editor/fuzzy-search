@@ -7,7 +7,7 @@ test('traceHighlights - stops at non-diagonal and non-left arrow', () => {
   const arrows = [new Uint8Array(2), new Uint8Array(2)]
   table[1][0] = 42
   arrows[1][1] = 0
-  expect(TraceHighlights.traceHighlights(table, arrows, 1, 1)).toEqual([42])
+  expect(TraceHighlights.traceHighlights(table, arrows, 1, 1)).toStrictEqual([42])
 })
 
 test('traceHighlights - skips over diagonal section before stop', () => {
@@ -17,5 +17,5 @@ test('traceHighlights - skips over diagonal section before stop', () => {
   arrows[2][2] = Arrow.Diagonal
   arrows[1][1] = Arrow.Diagonal
   arrows[1][0] = 0
-  expect(TraceHighlights.traceHighlights(table, arrows, 2, 2)).toEqual([99, 0, 2])
+  expect(TraceHighlights.traceHighlights(table, arrows, 2, 2)).toStrictEqual([99, 0, 2])
 })
