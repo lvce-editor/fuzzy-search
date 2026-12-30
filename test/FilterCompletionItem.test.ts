@@ -1,4 +1,4 @@
-/* cspell:ignore jeancroy fdis fodi filex xfiller acon elwor tololo cacmel cmcm Textedit */
+/* cspell:ignore ension jeancroy fdis fodi filex xfiller acon elwor tololo cacmel cmcm Textedit */
 // based on tests from https://github.com/jeancroy/fuzz-aldrin-plus/blob/84eac1d73bacbbd11978e6960f4aa89f8396c540/spec/match-spec.coffee by jeancroy (License MIT)
 
 import { expect, test } from '@jest/globals'
@@ -239,4 +239,32 @@ test('filterCompletionItem - filter out weak match', () => {
 
 test.each(['listen', 'LISTEN'])('match remote branch segment %s', (pattern) => {
   expect(FilterCompletionItem.fuzzySearch(pattern, 'origin/remote/listen')).toStrictEqual([expect.any(Number), 14, 20])
+})
+
+test('filterCompletionItem - whole label with word gaps is one contiguous match', () => {
+  expect(FilterCompletionItem.fuzzySearch('VS Code Extension Host: Open View', 'VS Code Extension Host: Open View')).toStrictEqual([
+    expect.any(Number),
+    0,
+    33,
+  ])
+})
+
+test('filterCompletionItem - whole command label is one contiguous match', () => {
+  expect(FilterCompletionItem.fuzzySearch('VS Code Extension Host: Run Command', 'VS Code Extension Host: Run Command')).toStrictEqual([
+    expect.any(Number),
+    0,
+    35,
+  ])
+})
+
+test('filterCompletionItem - whole match is case-insensitive', () => {
+  expect(FilterCompletionItem.fuzzySearch('run command', 'Run Command')).toStrictEqual([expect.any(Number), 0, 11])
+})
+
+test('filterCompletionItem - long substring in the middle of a word', () => {
+  expect(FilterCompletionItem.fuzzySearch('ension host', 'VS Code Extension Host: Run Command')).toStrictEqual([expect.any(Number), 11, 22])
+})
+
+test('filterCompletionItem - multiple occurrences highlight one contiguous match', () => {
+  expect(FilterCompletionItem.fuzzySearch('ab', 'xx ab ab')).toStrictEqual([expect.any(Number), 6, 8])
 })

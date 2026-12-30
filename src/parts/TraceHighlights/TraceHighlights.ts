@@ -2,7 +2,7 @@
 import * as Arrow from '../Arrow/Arrow.ts'
 
 export const traceHighlights = (
-  table: readonly Uint8Array[],
+  table: readonly Uint16Array[],
   arrows: readonly Uint8Array[],
   patternLength: number,
   wordLength: number,

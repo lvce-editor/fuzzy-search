@@ -8,7 +8,7 @@ import * as TraceHighlights from '../TraceHighlights/TraceHighlights.ts'
 
 const gridSize = 128
 
-const table: Uint8Array[] = CreateTable.createTable(gridSize)
+const table: Uint16Array[] = CreateTable.createScoreTable(gridSize)
 const arrows: Uint8Array[] = CreateTable.createTable(gridSize)
 
 const fillRow = (
@@ -17,7 +17,7 @@ const fillRow = (
   patternLower: string,
   word: string,
   wordLower: string,
-  table: Uint8Array[],
+  table: Uint16Array[],
   arrows: Uint8Array[],
   wordLength: number,
 ): boolean => {
@@ -48,7 +48,7 @@ const fillTable = (
   patternLower: string,
   word: string,
   wordLower: string,
-  table: Uint8Array[],
+  table: Uint16Array[],
   arrows: Uint8Array[],
   patternLength: number,
   wordLength: number,
