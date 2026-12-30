@@ -8,3 +8,13 @@ export const createTable = (size: number): Uint8Array[] => {
   }
   return table
 }
+
+// Scores accumulate along a diagonal, so a long match can exceed 255 and must not wrap.
+export const createScoreTable = (size: number): Uint16Array[] => {
+  const table = []
+  for (let i = 0; i < size; i++) {
+    const row = new Uint16Array(size)
+    table.push(row)
+  }
+  return table
+}
